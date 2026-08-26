@@ -142,11 +142,11 @@ D:\Update_Project_Internship
 ```bash
 # 1. API server (already running)
 docker compose up -d or
-.venv\Scripts\uvicorn src.api:app --host 127.0.0.1 --port 8000
-
+.venv/Scripts/python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+or python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
 # 2. Dashboard
-.venv\Scripts\streamlit run app\dashboard.py
-
+python -m streamlit run app/dashboard.py
+or .venv/Scripts/python.exe -m streamlit run app/dashboard.py
 # 3. Log in: demo_admin / password
 
 # 4. Collect YouTube comments from the CLI (free)
