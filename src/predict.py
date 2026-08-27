@@ -64,8 +64,9 @@ def predict_and_save(text, user_id=None, consent=False, names=None):
         return result
     # Audit log: record every authenticated prediction (anonymized, no PII,
     # no consent needed). A DB failure never breaks the prediction.
+    analysis_id = None
     try:
-        common_db.log_analysis(
+        analysis_id = common_db.log_analysis(
             user_id=user_id,
             text=text,
             language=result["language"],
@@ -76,6 +77,7 @@ def predict_and_save(text, user_id=None, consent=False, names=None):
         )
     except Exception:
         pass
+    result["analysis_id"] = analysis_id
     # Attempt to save feedback when a user_id is provided. save_feedback
     # will validate consent and anonymization.
     try:

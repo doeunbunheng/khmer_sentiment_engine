@@ -1,0 +1,2175 @@
+{
+  "endpoint": "http://127.0.0.1:8000",
+  "dataset": "`external_splits\\test_ext.csv — 989 rows`",
+  "rows": 50,
+  "errors": 0,
+  "accuracy": 0.9,
+  "macro_f1": 0.909,
+  "per_class": {
+    "negative": {
+      "precision": 0.8462,
+      "recall": 0.7857,
+      "f1": 0.8148,
+      "support": 14
+    },
+    "neutral": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 8
+    },
+    "positive": {
+      "precision": 0.8966,
+      "recall": 0.9286,
+      "f1": 0.9123,
+      "support": 28
+    }
+  },
+  "confusion_matrix": {
+    "rows": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "cols": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "values": [
+      [
+        11,
+        0,
+        3
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        2,
+        0,
+        26
+      ]
+    ]
+  },
+  "by_language": {
+    "khmer": {
+      "rows": 39,
+      "accuracy": 0.8974,
+      "macro_f1": 0.9184
+    },
+    "mixed": {
+      "rows": 11,
+      "accuracy": 0.9091,
+      "macro_f1": 0.641
+    }
+  },
+  "uncertain_analysis": {
+    "uncertain_rows": 4,
+    "uncertain_accuracy": 0.5,
+    "confident_rows": 46,
+    "confident_accuracy": 0.9348
+  },
+  "sample_errors": [],
+  "sample_wrong": [
+    {
+      "row": 7,
+      "text": "(ភ្នំពេញ)៖ ភ្លាមៗក្រោយការជ្រើសតាំងជាផ្លូវការជាអនាគតបេក្ខជននាយករដ្ឋមន្ត្រីរបស់គណបក្សប្រជាជនកម្ពុជា លោក ហ៊ុន ម៉ាណែត ពិតជាម",
+      "true": "positive",
+      "pred": "negative",
+      "conf": 0.937,
+      "uncertain": false
+    },
+    {
+      "row": 10,
+      "text": "(រាជធានីភ្នំពេញ) ៖ កម្ពុជា បានសម្តែងការព្រួយបាម្ភបន្ទាប់ពីកូរ៉េខាងជើង បានបាញ់់សាកល្បងនូវកាំជ្រួចមីស៊ីលផ្លោងនាថ្ងៃទី៤ ខែត",
+      "true": "negative",
+      "pred": "positive",
+      "conf": 0.571,
+      "uncertain": true
+    },
+    {
+      "row": 14,
+      "text": "(រាជធានីភ្នំពេញ)៖ មន្ទីរពេទ្យគន្ធបុប្ឆា នៅថ្ងៃទី១៩ ខែតុលា ឆ្នាំ២០២២នេះ បានចេញសេចក្តីប្រកាសព័ត៌មាន ស្តីអំពីករណីមរណភាពរបស់",
+      "true": "positive",
+      "pred": "negative",
+      "conf": 0.949,
+      "uncertain": false
+    },
+    {
+      "row": 34,
+      "text": "កន្លែងអង្គុយក្បែរបង្អួចដោយហាមការជក់បារី",
+      "true": "negative",
+      "pred": "positive",
+      "conf": 0.947,
+      "uncertain": false
+    },
+    {
+      "row": 39,
+      "text": "កម្លាំងចម្រុះខេត្តព្រះសីហនុដឹកនាំដោយអភិបាលរងខេត្តលោកឈិន សេងងួនបានចុះទៅធ្វើការត្រួតពិនិត្យកន្លែងស្នាក់នៅរបស់មហាសេដ្ឋីរុស្",
+      "true": "negative",
+      "pred": "positive",
+      "conf": 0.893,
+      "uncertain": true
+    }
+  ],
+  "predictions": [
+    {
+      "row": 1,
+      "text": "\"កើតមកខុសគេ\" ជាពាក្យដែលខ្ញុំតែងតែទទួលបានពីមនុស្សជុំវិញខ្លួន រហូតធ្វើខ្ញុំមានអារម្មណ៍សង្ស័យលើខ្លួនឯង",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.978,
+      "uncertain": false,
+      "true": "negative"
+    },
+    {
+      "row": 2,
+      "text": "(ខេត្តប៉ៃលិន)៖ ផលដំណាំរបស់ប្រជាកសិករជាង៧០០ហិកតា បានទទួលរងនូវការខូចខាតយ៉ាងធ្ងន់ធ្ងរ បន្ទាប់ពី ជំនន់ទឹកភ្លៀងបានវាយប្រហារ ស្ថិតនៅភូមិផ្ទះស្បូវ ឃូំស្ទឹងត្រង ស្រុកសាលាក្រៅ ខេត្តប៉ៃលិន...។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": true,
+            "keywords": [
+              "ខូច"
+            ]
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0495,
+            "Anticipation": 0.061,
+            "Disgust": 0.2122,
+            "Fear": 0.1488,
+            "Joy": 0.0292,
+            "Optimism": 0.0376,
+            "Sadness": 0.4631,
+            "Surprise": 0.0148
+          },
+          "active": []
+        }
+      }
+    },
+    {
+      "row": 3,
+      "text": "(គុនខ្មែរ)៖ បន្ទាប់ពីលោកគ្រូស៊ន អេលីត បង្ហាញបេក្ខភាពតារាគុនខ្មែរ៧រូប សម្រាប់ព្រឹត្តិការណ៍ប្រកួតកីឡាប្រដាល់គុនខ្មែរកម្រិតអន្តរជាតិប្រចាំប្រទេសកម្ពុជា គឺ គុនខ្មែរអលស្តារ វគ្គ៥ ដែលមានកីឡាករ ឡៅ ចិត្រា ជាគូឯក។",
+      "language": "khmer",
+      "sentiment": "neutral",
+      "confidence": 0.974,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.006,
+            "Anticipation": 0.2065,
+            "Disgust": 0.0094,
+            "Fear": 0.0018,
+            "Joy": 0.8064,
+            "Optimism": 0.0108,
+            "Sadness": 0.007,
+            "Surprise": 0.0012
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 4,
+      "text": "(គុនខ្មែរ)៖ សហព័ន្ធប្រដាល់គុនខ្មែរនៅប្រទេសរុស្ស៊ី ដែលមានលោក អូឡេក គូឌ្រីនស្គី Oleg Kudrinskiy ជាប្រមុខ បានរៀបចំព្រឹត្តិការណ៍ប្រកួតប្រដាល់គុនខ្មែរវាស់ស្ទង់កម្រិតបច្ចេកទេស ពីបណ្តាក្លឹបប្រដាល់គុនខ្មែរ នៅប្រទេសរុស្ស៊ីរយៈពេល២ថ្ងៃ រួមនឹងការប្រកួតលក្ខណៈអាជីពដណ្តើមពានរង្វាន់ជើងឯក ដែលមានកីឡាករ-កីឡាការិនី១៥០នាក់ មកពីបណ្តាក្លឹបក្នុងតំបន់រដ្ឋបាលគ្រប់គ្រងដោយប្រទេសរុស្ស៊ី បានចូលរួម។",
+      "language": "mixed",
+      "sentiment": "neutral",
+      "confidence": 0.973,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0059,
+            "Anticipation": 0.232,
+            "Disgust": 0.0074,
+            "Fear": 0.0018,
+            "Joy": 0.7865,
+            "Optimism": 0.0125,
+            "Sadness": 0.0057,
+            "Surprise": 0.0013
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 5,
+      "text": "(ភ្នំពេញ)៖ ការបើកយុទ្ធនាការបង្រកាបល្បែងខុសច្បាប់នៅកម្ពុជា និងការរឹតបណ្តឹងច្បាប់ ស្តីពីការគ្រប់គ្រងល្បែងពាណិជ្ជកម្ម គឺជាការលុបបំបាត់ត្រីតូចដើម្បីស្ទូចយកត្រីធំ។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.9426,
+            "Anticipation": 0.0094,
+            "Disgust": 0.0459,
+            "Fear": 0.0069,
+            "Joy": 0.0076,
+            "Optimism": 0.0063,
+            "Sadness": 0.006,
+            "Surprise": 0.0022
+          },
+          "active": [
+            "Anger"
+          ]
+        }
+      }
+    },
+    {
+      "row": 6,
+      "text": "(ភ្នំពេញ)៖ ក្រៅពីការអបអរសាទរពីសំណាក់ប្រជាពលរដ្ឋកម្ពុជា និងពលរដ្ឋមីយ៉ាន់ម៉ាស្រឡាញ់សន្តិភាព ពេលនេះប្រទេសមួយចំនួនរួមនឹងបណ្តាឥស្សរជននយោបាយបរទេស បានបង្ហាញពីការគាំទ្ររបស់ខ្លួនយ៉ាងពេញទំហឹងចំពោះ កម្ពុជាដែលជាប្រធានអាស៊ានប្តូរវេនឆ្នាំ២០២២ ដែលបាន ផ្តួចផ្តើមធ្វើកិច្ចការងារដ៏លំបាកក្នុងបុព្វហេតុសុខសន្តិភាព និងការបង្រួបបង្រួមជាតិរបស់ប្រទេសមីយ៉ាន់ម៉ា។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0284,
+            "Anticipation": 0.0079,
+            "Disgust": 0.0063,
+            "Fear": 0.0046,
+            "Joy": 0.95,
+            "Optimism": 0.0459,
+            "Sadness": 0.0107,
+            "Surprise": 0.004
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 7,
+      "text": "(ភ្នំពេញ)៖ ភ្លាមៗក្រោយការជ្រើសតាំងជាផ្លូវការជាអនាគតបេក្ខជននាយករដ្ឋមន្ត្រីរបស់គណបក្សប្រជាជនកម្ពុជា លោក ហ៊ុន ម៉ាណែត ពិតជាមិនបានបណ្តោយឲ្យទណ្ឌិត សម រង្ស៊ី បន្តទម្លាប់លាបពណ៌ ភូតកុហក និងមួលបង្កាច់ដើម្បីបង្ខូចកិត្តយសអ្នកដទៃ ដូចដែលគាត់ធ្លាប់បានធ្វើរហូតក្លាយជាទម្លាប់ដ៏អាក្រក់បែបនេះទៀតឡើយ។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.937,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": true,
+            "keywords": [
+              "ខូច"
+            ]
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម",
+              "ពិត"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.952,
+            "Anticipation": 0.0064,
+            "Disgust": 0.0365,
+            "Fear": 0.0071,
+            "Joy": 0.0076,
+            "Optimism": 0.0077,
+            "Sadness": 0.0083,
+            "Surprise": 0.0025
+          },
+          "active": [
+            "Anger"
+          ]
+        }
+      }
+    },
+    {
+      "row": 8,
+      "text": "(ភ្នំពេញ)៖ ឯកឧត្តមឧបនាយករដ្ឋមន្ត្រី អូន ព័ន្ធមុនីរ័ត្ន រដ្ឋមន្ត្រីក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ និងជារដ្ឋមន្ត្រីស្តីទីក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ បានសម្រេចបង្កើតក្រុមការងារដោះស្រាយផលប៉ះពាល់ ដោយសារទឹកជំនន់ ដើម្បីអាចស្តារដំណាំឡើងវិញទាន់ពេលវេលា។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0314,
+            "Anticipation": 0.3644,
+            "Disgust": 0.017,
+            "Fear": 0.0356,
+            "Joy": 0.0447,
+            "Optimism": 0.6613,
+            "Sadness": 0.0247,
+            "Surprise": 0.007
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 9,
+      "text": "(ភ្នំពេញ)៖បន្ទាប់ពីមានកិច្ចប្រជុំត្រួតពិនិត្យផ្ទៃក្នុងពីសំណាក់ក្រុមការងារកិច្ចការច្បាប់ នៃប.ស.ស. លើសេចក្តីព្រាងអនុក្រឹត្យ ស្តីពីការពង្រីកវិសាលភាពរបបសន្តិសុខសង្គមផ្នែកហានិភ័យការងារ និងផ្នែកថែទាំសុខភាពសម្រាប់បុគ្គលដែលស្ថិតនៅក្នុងវិស័យសាធារណៈកាលពីថ្ងៃទី៨ ខែសីហា ឆ្នាំ២០២២ កន្លងទៅ នាព្រឹកថ្ងៃទី៤ ខែតុលា ឆ្នាំ២០២២នេះ សេចក្តីព្រាងអនុក្រឹត្យខាងលើ ត្រូវបានបន្តលើកយកមកប្រជុំពិភាក្សាជាមួយនឹងតំណាងក្រសួង ស្ថាប័នពាក់ព័ន្ធចំនួន ៧ ដែលប្រព្រឹត្តទៅក្រោមអធិបតីភាព ឯកឧត្តម អ៊ុក សមវិទ្យា ប្រតិភូរាជរដ្ឋាភិបាលទទួលបន្ទុកជាអគ្គនាយក ប.ស.ស. ដើម្បីត្រួតពិនិត្យ ពិភាក្សា និងកែសម្រួលបន្ថែម លើសេចក្តីព្រាងអនុក្រឹត្យមួយនេះ ឱ្យកាន់តែមានភាពត្រឹមត្រូវ និងគ្រប់ជ្រុងជ្រោយពាក់ព័ន្ធនឹងការពង្រីកវិសាលភាព ស្តីពីការអនុវត្តរបបសន្តិសុខសង្គមនៅកម្ពុជា។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.995,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0235,
+            "Anticipation": 0.8306,
+            "Disgust": 0.0263,
+            "Fear": 0.0207,
+            "Joy": 0.0206,
+            "Optimism": 0.1236,
+            "Sadness": 0.009,
+            "Surprise": 0.0034
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 10,
+      "text": "(រាជធានីភ្នំពេញ) ៖ កម្ពុជា បានសម្តែងការព្រួយបាម្ភបន្ទាប់ពីកូរ៉េខាងជើង បានបាញ់់សាកល្បងនូវកាំជ្រួចមីស៊ីលផ្លោងនាថ្ងៃទី៤ ខែតុលានេះ ខណៈការបាញ់់នេះបានរំលោភលើសេចក្តីសម្រេចរបស់ក្រុមប្រឹក្សាសន្តិសុខអង្គការសហប្រជាជាតិ ដូច្នេះកម្ពុជាសូមធ្វើការអំពាវនាវឱ្យប្រទេសមួយនេះអនុវត្តឱ្យបានត្រឹមត្រូវរាល់សេចក្តីសម្រេចរបស់អង្គការ UN ផងដែរ។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.571,
+      "uncertain": true,
+      "true": "negative"
+    },
+    {
+      "row": 11,
+      "text": "(រាជធានីភ្នំពេញ) ៖ គិតត្រឹមល្ងាចថ្ងៃទី១០ ខែតុលា ឆ្នាំ២០២២នេះ មន្ត្រីជំនាញនៃក្រសួងធនធានទឹក និងឧតុនិយម ព្រមទាំងអាជ្ញាធរខណ្ឌដង្កោ បានអះអាងអំពីស្ថានភាពទឹកជំនន់ក្នុងភូមិសាស្តរស្ទឹងព្រែកត្នោត ថាមិនទាន់មានសញ្ញាណនៃការគំរាមកំហែងធ្ងន់ធ្ងរដល់លំនៅដ្ឋានរបស់ប្រជាពលរដ្ឋនៅឡើយទេ។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.995,
+      "uncertain": false,
+      "true": "positive"
+    },
+    {
+      "row": 12,
+      "text": "(រាជធានីភ្នំពេញ)៖ គិតត្រឹមរយៈពេល៩ខែ ក្នុងឆ្នាំ២០២២នេះ កម្ពុជាបាននាំចេញទំនិញ សម្រេចបានក្នុងទំហំទឹកប្រាក់ជាង ១៧,៥២ពាន់លានដុល្លារអាម៉េរិក ពោលគឺកើនឡើង២២.១% បើធៀបនឹងរយៈពេលដូចគ្នា កាលពីឆ្នាំ២០២១។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.945,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": true,
+            "keywords": [
+              "ទំនិញ"
+            ]
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.008,
+            "Anticipation": 0.0253,
+            "Disgust": 0.006,
+            "Fear": 0.0035,
+            "Joy": 0.9436,
+            "Optimism": 0.0344,
+            "Sadness": 0.0117,
+            "Surprise": 0.003
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 13,
+      "text": "(រាជធានីភ្នំពេញ)៖ គ្រឿងញៀនជិត២គីឡូក្រាម ព្រមទាំងជនសង្ស័យពីរនាក់ ត្រូវបានសមត្ថកិច្ចកម្លាំងជំនាញ(ក៥)នៃមន្ទីរប្រឆាំងគ្រឿង បើកប្រតិបត្តិការចុះបង្រកាបបាន កាលពីថ្ងៃទី២៩ ខែកញ្ញា ឆ្នាំ២០២២ វេលាម៉ោង១៣:១០នាទី នៅគោលដៅ២ផ្សេងគ្នា...។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.98,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0296,
+            "Anticipation": 0.5334,
+            "Disgust": 0.0547,
+            "Fear": 0.1609,
+            "Joy": 0.0382,
+            "Optimism": 0.023,
+            "Sadness": 0.0191,
+            "Surprise": 0.0086
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 14,
+      "text": "(រាជធានីភ្នំពេញ)៖ មន្ទីរពេទ្យគន្ធបុប្ឆា នៅថ្ងៃទី១៩ ខែតុលា ឆ្នាំ២០២២នេះ បានចេញសេចក្តីប្រកាសព័ត៌មាន ស្តីអំពីករណីមរណភាពរបស់កុមារីឈ្មោះ ខន រ៉ានីកា បំភ្លឺទៅនឹងការបង្ហោះរបស់ឪពុកសពកុមារីរូបនេះ ដែលសម្តែងការមិនពេញចិត្ត និងរិះគន់ ដែលបានបង្ហោះនៅលើបណ្តាញសង្គមថា គ្រូពេទ្យនៅមន្ទីរពេទ្យគន្ធបុប្ឆា សម្តីអាក្រក់ ហើយថាកូនគាត់មិនកើតអីធ្ងន់ធ្ងរ មិនឱ្យសម្រាកនៅពេទ្យ រហូតជួយលែងទាន់...។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.949,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.5301,
+            "Anticipation": 0.0038,
+            "Disgust": 0.2063,
+            "Fear": 0.0134,
+            "Joy": 0.0074,
+            "Optimism": 0.0059,
+            "Sadness": 0.1638,
+            "Surprise": 0.0038
+          },
+          "active": [
+            "Anger"
+          ]
+        }
+      }
+    },
+    {
+      "row": 15,
+      "text": "(រាជធានីភ្នំពេញ)៖ លេខាធិការរងទទួលបន្ទុកអាស៊ីអាគ្នេយ៍ និងដៃគូសាកល នៃក្រសួងការបរទេស និងពាណិជ្ជកម្មអូស្តរាលី បានជំរុញឱ្យក្រសួងពាណិជ្ជកម្មកម្ពុជា ស្នើសុំកញ្ចប់ថវិកា៤៦លានដុល្លារអូស្តរាលី ដើម្បីអភិវឌ្ឍជំនាញបច្ចេកទេសដល់មន្រតី និងការពង្រឹងស្ថាប័ន។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.993,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0138,
+            "Anticipation": 0.7214,
+            "Disgust": 0.0086,
+            "Fear": 0.0062,
+            "Joy": 0.0548,
+            "Optimism": 0.2139,
+            "Sadness": 0.0077,
+            "Surprise": 0.0024
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 16,
+      "text": "(សៀមរាប)៖ រដ្ឋមន្រតីក្រសួងដែនដី នគរូបនីយកម្ម និងសំណង់ និងជាប្រធានក្រុមការងារតម្រង់ទិសដោះស្រាយបញ្ហាសំណង់ខុសច្បាប់ក្នុងរមណីយដ្ឋានអង្គរ ឯកឧត្តម ជា សុផារ៉ា បានចុះសំណេះសំណាលជាមួយពលរដ្ឋក្នុងឃុំព្រះដាក់ ដែលមានការបារម្ភចំពោះការបង្ខំឱ្យរុះរើផ្ទះចេញទៅនៅទីតាំងថ្មី នាព្រឹកថ្ងៃទី៧ ខែតុលា ឆ្នាំ២០២២។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.991,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0355,
+            "Anticipation": 0.1606,
+            "Disgust": 0.0458,
+            "Fear": 0.6547,
+            "Joy": 0.0401,
+            "Optimism": 0.148,
+            "Sadness": 0.1281,
+            "Surprise": 0.0512
+          },
+          "active": [
+            "Fear"
+          ]
+        }
+      }
+    },
+    {
+      "row": 17,
+      "text": "(ឥណ្ឌូណេស៊ី)៖ របាយការណ៍ចុងក្រោយពីមន្ត្រីសុខាភិបាល បានឱ្យដឹងថា ករណីមនុស្សរត់ជាន់គ្នាក្នុងព្រឹត្តិការប្រកួតបាល់ទាត់មួយនៅប្រទេសឥណ្ឌូណេស៊ី បានកើនដល់១៧៤នាក់ហើយ ខណៈមនុស្សជិត២០០នាក់ទៀតរងរបួសធ្ងន់ ត្រូវបានដឹកយកទៅសង្គ្រោះនៅឯមន្ទីរពេទ្យ។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.957,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "ដឹក"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0293,
+            "Anticipation": 0.1991,
+            "Disgust": 0.126,
+            "Fear": 0.3403,
+            "Joy": 0.0463,
+            "Optimism": 0.0885,
+            "Sadness": 0.2736,
+            "Surprise": 0.0284
+          },
+          "active": []
+        }
+      }
+    },
+    {
+      "row": 18,
+      "text": "(២) ពង្រឹងការកសាងសមត្ថភាពក្នុងការពង្រីករបបសន្តិសុខសង្គមសម្រាប់ផែនការស្តារ សេដ្ឋកិច្ចឡើងវិញ បន្ទាប់ពីវិបត្តិជំងឺកូវីដ-១៩ ដើម្បីចូលរួមក្នុងដំណើរការបង្កើតគោលនយោបាយ និងការអនុវត្តកម្មវិធី។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.994,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0411,
+            "Anticipation": 0.1779,
+            "Disgust": 0.0144,
+            "Fear": 0.0606,
+            "Joy": 0.0362,
+            "Optimism": 0.7655,
+            "Sadness": 0.0244,
+            "Surprise": 0.0077
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 19,
+      "text": "- ម្តងនេះគេជ្រើសយកខ្ញុំហើយ ប៉ុន្តែបេះដូងខ្ញុំបែរជាជ្រើសអ្នកផ្សេងទៅវិញ",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.961,
+      "uncertain": false,
+      "true": "negative"
+    },
+    {
+      "row": 20,
+      "text": "-ខួរស្នាក់ការធំចែកជាអឌ្ឍគោលខួរស្តាំនិងឆ្វេងហើយមានទំនាក់ទំនងដោយបាច់ប្រសាទហើយមានកំពកបួនកំពកថ្ងាសកំពកសៀតផ្កាកំពកចំហៀងនិងកំពកពយ។",
+      "language": "khmer",
+      "sentiment": "neutral",
+      "confidence": 0.999,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0112,
+            "Anticipation": 0.0275,
+            "Disgust": 0.0083,
+            "Fear": 0.0025,
+            "Joy": 0.9485,
+            "Optimism": 0.0105,
+            "Sadness": 0.0083,
+            "Surprise": 0.0021
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 21,
+      "text": "-បានជាខ្ញុំវាយស្គរពីព្រោះខ្ញុំឃើញសត្វទុងវាលយសំពៅខ្ញុំស្មានតែកើតហេតុអ្វីមួយបានជាវានាំគ្នាបើកសំពៅរត់យ៉ាងនេះ។",
+      "language": "khmer",
+      "sentiment": "neutral",
+      "confidence": 0.853,
+      "uncertain": true,
+      "true": "neutral"
+    },
+    {
+      "row": 22,
+      "text": "4-5 ឆ្នាំកន្លងមកនេះ ខ្ញុំតែងតែអាន និងសិក្សាស្វែងយល់ពីដំណើរការរបស់ចិត្ត និងខួរក្បាលរហូតដែរ ប៉ុន្តែមួយរយៈចុងក្រោយនេះខ្ញុំបានអាន បានសិក្សាស្វែងយល់បន្ថែម និងបានអនុវត្តវាច្រើន។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.995,
+      "uncertain": false,
+      "true": "positive"
+    },
+    {
+      "row": 23,
+      "text": "DBD គឺជាក្រុមហ៊ុនសំណង់ឈានមុខគេមួយនៅកម្ពុជាលើការផ្តល់សេវាកម្ម MEP ដែលមានដូចជា ផ្នែកមេកានិក និងអគ្គិសនី, ប្រព័ន្ធទឹក និងពន្លត់អគ្គិភ័យ, កម្តៅ ខ្យល់ចេញចូល និងប្រព័ន្ធម៉ាស៊ីនត្រជាក់, និងការថែទាំអគារ។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.994,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": true,
+            "keywords": [
+              "សេវា"
+            ]
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0114,
+            "Anticipation": 0.8873,
+            "Disgust": 0.0227,
+            "Fear": 0.0066,
+            "Joy": 0.075,
+            "Optimism": 0.0369,
+            "Sadness": 0.0091,
+            "Surprise": 0.0024
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 24,
+      "text": "ILC បាននិងកំពុងធ្វើការយ៉ាងទូលំទូលាយលើប្រធានបទនេះ។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.02,
+            "Anticipation": 0.8625,
+            "Disgust": 0.0206,
+            "Fear": 0.0047,
+            "Joy": 0.037,
+            "Optimism": 0.0583,
+            "Sadness": 0.0064,
+            "Surprise": 0.0016
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 25,
+      "text": "Lutein ធ្វើការជាមួយ zeaxanthin (សារធាតុគីមីពីថម្មជាតិដែលរកឃើញនៅក្នុងពោត ម្រេចក្រហម ក្រូច និងទំពាំងបាយជូរ) ដើម្បីរក្សាភ្នែកឱ្យមានសុខភាពល្អ (កាត់បន្ថយហានិភ័យពីជំងឺភ្នែកឡើងបាយ និងការចុះខ្សោយនៃគ្រាប់ភ្នែក។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": true,
+            "keywords": [
+              "កាត់បន្ថយ"
+            ]
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0215,
+            "Anticipation": 0.133,
+            "Disgust": 0.0357,
+            "Fear": 0.0151,
+            "Joy": 0.312,
+            "Optimism": 0.3376,
+            "Sadness": 0.0264,
+            "Surprise": 0.003
+          },
+          "active": []
+        }
+      }
+    },
+    {
+      "row": 26,
+      "text": "Messi បានបង្ហាញខ្លួនឱ្យក្រុមជម្រើសជាតិ អាហ្សង់ទីន ចំនួន១៦៤ ប្រកួត និងស៊ុតបញ្ចូលទីបាន៩០គ្រាប់ ចាប់តាំងពីឆ្នាំ២០០៥ មកម្ល៉េះ។",
+      "language": "mixed",
+      "sentiment": "neutral",
+      "confidence": 0.994,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0091,
+            "Anticipation": 0.0528,
+            "Disgust": 0.0073,
+            "Fear": 0.0025,
+            "Joy": 0.9145,
+            "Optimism": 0.0131,
+            "Sadness": 0.0092,
+            "Surprise": 0.0019
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 27,
+      "text": "Pat Rangsit គឺជាបុត្រសម្ព័ន្ធមួយនៃមន្ទីរពេទ្យ Rangsit Group ដែលបានដំណើរផ្តល់សេវាព្យាបាលនៅក្នុងប្ររទេសថៃជាង ៣០ឆ្នាំមកហើយ។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.985,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": true,
+            "keywords": [
+              "សេវា"
+            ]
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0081,
+            "Anticipation": 0.6555,
+            "Disgust": 0.0243,
+            "Fear": 0.0051,
+            "Joy": 0.2634,
+            "Optimism": 0.0519,
+            "Sadness": 0.0191,
+            "Surprise": 0.002
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 28,
+      "text": "STC បានរៀបចំព្រឹត្តិការណ៍បណ្តាញប្រចាំខែ និងព្រឹត្តិការណ៍ដែលទើបតែបញ្ចប់កាលពីពេលថ្មីៗនេះគឺកិច្ចសន្ទនាពាណិជ្ជកម្ម និងបណ្តាញ STC (Business Dialogue & STC Networking) ។",
+      "language": "mixed",
+      "sentiment": "neutral",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0058,
+            "Anticipation": 0.121,
+            "Disgust": 0.0044,
+            "Fear": 0.0021,
+            "Joy": 0.8687,
+            "Optimism": 0.0161,
+            "Sadness": 0.0045,
+            "Surprise": 0.0018
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 29,
+      "text": "Zoom បានធ្វើបច្ចុប្បន្នភាពកម្មវិធីសម្រាប់កុំព្យូទ័រ Mac ដើម្បីធ្វើការកែសម្រួលភាពចន្លោះប្រហោងដែលមាននៅក្នុងមុខងារអាប់ដេតដោយស្វ័យប្រវត្តិរបស់កម្មវិធី។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.992,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0184,
+            "Anticipation": 0.9109,
+            "Disgust": 0.0499,
+            "Fear": 0.0043,
+            "Joy": 0.0544,
+            "Optimism": 0.0104,
+            "Sadness": 0.0092,
+            "Surprise": 0.0021
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 30,
+      "text": "កងកម្លាំងអ៊ុយក្រែនទម្លុះរបាំងការពាររុស្ស៊ីនៅភាគខាងត្បូង និងកំពុងបង្កើនការវាយប្រហារនៅភាគខាងកើត",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0532,
+            "Anticipation": 0.2634,
+            "Disgust": 0.0677,
+            "Fear": 0.6702,
+            "Joy": 0.0824,
+            "Optimism": 0.079,
+            "Sadness": 0.0558,
+            "Surprise": 0.0443
+          },
+          "active": [
+            "Fear"
+          ]
+        }
+      }
+    },
+    {
+      "row": 31,
+      "text": "កញ្ចប់ជំនួយថ្មីនេះ ត្រូវបានប្រកាសភ្លាមៗនៅថ្ងៃអង្គារ គឺជាកញ្ចប់ជំនួយដំបូង ចាប់តាំងពីការប្រកាសដាក់បញ្ចូលទឹកដីអ៊ុយក្រែនថ្មីៗបំផុតរបស់រុស្ស៊ី និងជាការប្រើសិទ្ធិពិសេសរបស់ប្រធានាធិបតី(PDA)ជាលើកទីពីរ ចាប់តាំងពីអ៊ុយក្រែនចាប់ផ្តើមសមរភូមិដ៏ធំនៅពាក់កណ្តាលខែកញ្ញា។",
+      "language": "mixed",
+      "sentiment": "neutral",
+      "confidence": 0.965,
+      "uncertain": false,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": true,
+            "keywords": [
+              "ជំនួយ"
+            ]
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0316,
+            "Anticipation": 0.5904,
+            "Disgust": 0.052,
+            "Fear": 0.0111,
+            "Joy": 0.1388,
+            "Optimism": 0.0509,
+            "Sadness": 0.0182,
+            "Surprise": 0.0029
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 32,
+      "text": "កត្តាទាំងអស់នេះ ក៏បានបង្ហាញអំពីភាពខ្លាំងក្លានៃកម្លាំងមហាសាមគ្គីរបស់ក្រុមការងារគណបក្សប្រជាជនកម្ពុជាទាំងក្នុង និងក្រៅប្រទេស ក្រោមស្មារតីខ្មែរតែមួយជួយគ្នាទៅវិញទៅមក ហើយសាមគ្គីភាពដ៏រឹងមាំនេះនឹងនៅបន្តឋិតឋេរយូរអង្វែងតរៀងទៅក្រោមការដឹកនាំរបស់ សម្តេចតេជោ និងគណបក្សប្រជាជនកម្ពុជា។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": true,
+            "keywords": [
+              "រឹងមាំ"
+            ]
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "ដឹក"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.1003,
+            "Anticipation": 0.0605,
+            "Disgust": 0.0125,
+            "Fear": 0.0149,
+            "Joy": 0.1206,
+            "Optimism": 0.7805,
+            "Sadness": 0.0148,
+            "Surprise": 0.0044
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 33,
+      "text": "កត្តានេះនឹងជួយឲ្យអ្នកឆាប់ឆ្អែត មិនកូរពោះពេលគេង។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.984,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0914,
+            "Anticipation": 0.0437,
+            "Disgust": 0.043,
+            "Fear": 0.0731,
+            "Joy": 0.0619,
+            "Optimism": 0.5505,
+            "Sadness": 0.0796,
+            "Surprise": 0.0079
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 34,
+      "text": "កន្លែងអង្គុយក្បែរបង្អួចដោយហាមការជក់បារី",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.947,
+      "uncertain": false,
+      "true": "negative"
+    },
+    {
+      "row": 35,
+      "text": "កន្លែងអង្គុយក្បែរបង្អួចដោយហាមការជក់បារី",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.947,
+      "uncertain": false,
+      "true": "positive"
+    },
+    {
+      "row": 36,
+      "text": "កម្មវិធីនេះក៏គូសបញ្ជាក់ជាពិសេសលើការបណ្តុះបណ្តាលសមត្ថភាពរបស់គ្រូ ដើម្បីបង្ហាញពីយុទ្ធសាស្ត្របង្រៀនថ្មីនេះដោយជោគជ័យផងដែរ។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "បញ្ជា"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0126,
+            "Anticipation": 0.0285,
+            "Disgust": 0.0046,
+            "Fear": 0.0027,
+            "Joy": 0.8898,
+            "Optimism": 0.0981,
+            "Sadness": 0.0049,
+            "Surprise": 0.0022
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 37,
+      "text": "កម្មវិធីនេះបានបញ្ចូលនូវភាពចង់ដឹង និងសំណួរនៅក្នុងគ្រប់មេរៀន និងម៉ោងសិក្សាទាំងអស់ ដែលនេះគឺស័ក្តិសមយ៉ាងខ្លាំងទៅនឹងក្របខ័ណ្ឌកម្មវិធី IB (the International Baccalaureate)។",
+      "language": "mixed",
+      "sentiment": "positive",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0093,
+            "Anticipation": 0.2018,
+            "Disgust": 0.0058,
+            "Fear": 0.0022,
+            "Joy": 0.6863,
+            "Optimism": 0.0684,
+            "Sadness": 0.0039,
+            "Surprise": 0.0012
+          },
+          "active": [
+            "Joy"
+          ]
+        }
+      }
+    },
+    {
+      "row": 38,
+      "text": "កម្មវិធីនេះមានគោលបំណងគាំទ្រ និងថែទាំកុមារពីគ្រួសារក្រីក្រ កុមារនៅតំបន់ជនជាតិភាគតិច និងតំបន់ព្រៃភ្នំ កុមារដែលមានជំងឺធ្ងន់ធ្ងរ កុមារកំព្រា កុមារដែលរងផលប៉ះពាល់ដោយជំងឺរាតត្បាតកូវីដ-១៩។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive"
+    },
+    {
+      "row": 39,
+      "text": "កម្លាំងចម្រុះខេត្តព្រះសីហនុដឹកនាំដោយអភិបាលរងខេត្តលោកឈិន សេងងួនបានចុះទៅធ្វើការត្រួតពិនិត្យកន្លែងស្នាក់នៅរបស់មហាសេដ្ឋីរុស្ស៊ី នៅលើកោះដំឡូង ដើម្បីធ្វើកំណត់ហេតុ និង រក្សាទុកក្រោយពីការបណ្តេញមហាសេដ្ឋីរូបនេះ ចេញទៅប្រទេសរុស្ស៊ីវិញកាលពីពាក់កណ្តាលខែមុន ។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.893,
+      "uncertain": true,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "ដឹក"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0218,
+            "Anticipation": 0.8677,
+            "Disgust": 0.053,
+            "Fear": 0.0196,
+            "Joy": 0.0255,
+            "Optimism": 0.0318,
+            "Sadness": 0.0143,
+            "Surprise": 0.0034
+          },
+          "active": [
+            "Anticipation"
+          ]
+        }
+      }
+    },
+    {
+      "row": 40,
+      "text": "ករណីនេះបានកើតឡើងកាលពីថ្ងៃទី២២ ខែសីហា ឆ្នាំ២០២២ អំឡុងពេលដែលកុមារីម្នាក់ អាយុ៧ឆ្នាំ រស់នៅភូមិមេលោង សង្កាត់ចេក ក្រុងស្វាយរៀង ខេត្តស្វាយរៀង បានធ្វើដំណើរទៅចម្ការ និងត្រូវបានខ្យល់បក់បោកធ្វើឱ្យសំបុកសត្វឪម៉ាល់ផ្អើលទិចនាងប្រហែលលើសពី៣០ទ្រនិច នៅលើដៃជើង ដងខ្លួន និងក្បាល ហើយត្រូវបានគ្រួសារបញ្ជូនទៅមន្ទីរពេទ្យ។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.992,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "បញ្ជូន"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0359,
+            "Anticipation": 0.0432,
+            "Disgust": 0.2099,
+            "Fear": 0.0507,
+            "Joy": 0.0302,
+            "Optimism": 0.0223,
+            "Sadness": 0.6515,
+            "Surprise": 0.0093
+          },
+          "active": [
+            "Sadness"
+          ]
+        }
+      }
+    },
+    {
+      "row": 41,
+      "text": "កសិករចិញ្ចឹមគោក្របី នៅខេត្តបន្ទាយមានជ័យ និងខេត្តប៉ៃលិនមួយចំនួនបារម្ភពីសត្វចិញ្ចឹមមានជំងឺរាតត្បាត ខណៈភ្លៀងនៅតែបន្តធ្លាក់ខ្លាំង ហើយទឹកជំនន់ក៏អូសបន្លាយរយៈពេលយូរ។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.997,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0646,
+            "Anticipation": 0.0557,
+            "Disgust": 0.0818,
+            "Fear": 0.6556,
+            "Joy": 0.0374,
+            "Optimism": 0.0872,
+            "Sadness": 0.2299,
+            "Surprise": 0.0487
+          },
+          "active": [
+            "Fear"
+          ]
+        }
+      }
+    },
+    {
+      "row": 42,
+      "text": "កសិកររូបនេះមិនត្រឹមតែដាំដុះដំណាំច្រើនមុខ ក៏ប៉ុន្តែលោកព្យាយាមបង្កើតតុល្យភាព និងការផ្គត់ផ្គង់គ្រប់ផ្នែកផងដែរ។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0218,
+            "Anticipation": 0.2101,
+            "Disgust": 0.0095,
+            "Fear": 0.0072,
+            "Joy": 0.1936,
+            "Optimism": 0.6095,
+            "Sadness": 0.0143,
+            "Surprise": 0.0029
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 43,
+      "text": "កាន់តែបំភ្លឺកាន់តែខុស..! មហាជនសម្តែងការហួសចិត្ត ចំពោះការបំភ្លឺរបស់ផលិតកម្មមហាហង្សជុំវិញឈុតតំណាងខេត្ត",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.986,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.8974,
+            "Anticipation": 0.0053,
+            "Disgust": 0.0778,
+            "Fear": 0.0036,
+            "Joy": 0.0166,
+            "Optimism": 0.0032,
+            "Sadness": 0.0111,
+            "Surprise": 0.0017
+          },
+          "active": [
+            "Anger"
+          ]
+        }
+      }
+    },
+    {
+      "row": 44,
+      "text": "កាបូបរបស់ខ្ញុំនៅមិនទាន់ចេញមកនៅឡើយ",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.982,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0344,
+            "Anticipation": 0.0665,
+            "Disgust": 0.1776,
+            "Fear": 0.0235,
+            "Joy": 0.0275,
+            "Optimism": 0.0195,
+            "Sadness": 0.793,
+            "Surprise": 0.0126
+          },
+          "active": [
+            "Sadness"
+          ]
+        }
+      }
+    },
+    {
+      "row": 45,
+      "text": "កាបូបលិខិតឆ្លងដែនរបស់ខ្ញុំ និងផលប៉ះពាល់ផ្ទាល់ខ្លួនផ្សេងទៀត",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.99,
+      "uncertain": false,
+      "true": "negative"
+    },
+    {
+      "row": 46,
+      "text": "ការកក់របស់អ្នកត្រូវបានបញ្ជាក់ឡើងម្តងទៀតហើយ",
+      "language": "khmer",
+      "sentiment": "neutral",
+      "confidence": 0.883,
+      "uncertain": true,
+      "true": "neutral",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "បញ្ជា"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.3002,
+            "Anticipation": 0.3321,
+            "Disgust": 0.2498,
+            "Fear": 0.0042,
+            "Joy": 0.0138,
+            "Optimism": 0.0059,
+            "Sadness": 0.0116,
+            "Surprise": 0.0011
+          },
+          "active": []
+        }
+      }
+    },
+    {
+      "row": 47,
+      "text": "ការការពារនេះ មិនត្រឹមតែជាការការពារជូនជនរងគ្រោះដែលរងនូវការរំលោភបំពានម្នាក់នោះទេ ប៉ុន្តែជានិមិត្តសញ្ញានៃការការពារ និងថែរក្សានូវកិត្តិយស សេចក្តីថ្លៃថ្នូរ របស់ស្រ្ដីខ្មែរ ជាពិសេសស្ត្រីទន់ខ្សោយ និងផ្តល់យុត្តិធម៌សង្គមយ៉ាងជាក់ច្បាស់មិនអាចប្រកែកបាន។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": true,
+            "keywords": [
+              "ថ្លៃ"
+            ]
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.4368,
+            "Anticipation": 0.0187,
+            "Disgust": 0.0373,
+            "Fear": 0.1923,
+            "Joy": 0.0371,
+            "Optimism": 0.4584,
+            "Sadness": 0.0493,
+            "Surprise": 0.0183
+          },
+          "active": []
+        }
+      }
+    },
+    {
+      "row": 48,
+      "text": "ការការពារសន្តិភាព និងរក្សាស្ថិរភាព គឺជាកត្តាចាំបាច់ដើម្បីរក្សាបាននូវកំណើន និងការអភិវឌ្ឍជាបន្តបន្ទាប់ ទន្ទឹមនឹងការការពារឯករាជ្យភាព បូរណភាព និងអធិបតេយ្យភាព។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.996,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": true,
+            "keywords": [
+              "ដើម"
+            ]
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.0575,
+            "Anticipation": 0.0372,
+            "Disgust": 0.0125,
+            "Fear": 0.057,
+            "Joy": 0.1022,
+            "Optimism": 0.8678,
+            "Sadness": 0.0383,
+            "Surprise": 0.0139
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    },
+    {
+      "row": 49,
+      "text": "ការកើនឡើងនៃសីតុណ្ហភាពកំពុងបង្កឱ្យមានការព្រួយបារម្ភកាន់តែខ្លាំងឡើងចំពោះសុខភាព ជាពិសេសសម្រាប់អ្នកធ្វើការនៅខាងក្រៅក្នុងស្ថានភាពក្តៅខ្លាំង ដែលវាមានគ្រោះថ្នាក់ជាពិសេសនៅពេលដែលកម្រិតសំណើមខ្ពស់។",
+      "language": "khmer",
+      "sentiment": "negative",
+      "confidence": 0.991,
+      "uncertain": false,
+      "true": "negative",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": false,
+            "keywords": []
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.072,
+            "Anticipation": 0.0675,
+            "Disgust": 0.0767,
+            "Fear": 0.7603,
+            "Joy": 0.062,
+            "Optimism": 0.0968,
+            "Sadness": 0.1575,
+            "Surprise": 0.0643
+          },
+          "active": [
+            "Fear"
+          ]
+        }
+      }
+    },
+    {
+      "row": 50,
+      "text": "ការគាំទ្ររបស់ប្រជាជនតាមរយៈការបោះឆ្នោតបែបប្រជាធិបតេយ្យ នឹងសម្រេចនូវជោគវាសនានៃការដឹកនាំប្រទេសកម្ពុជានាពេលអនាគត។",
+      "language": "khmer",
+      "sentiment": "positive",
+      "confidence": 0.988,
+      "uncertain": false,
+      "true": "positive",
+      "aspects": {
+        "business_aspects": {
+          "Price": {
+            "hit": false,
+            "keywords": []
+          },
+          "Service": {
+            "hit": false,
+            "keywords": []
+          },
+          "Product Quality": {
+            "hit": false,
+            "keywords": []
+          },
+          "Authenticity": {
+            "hit": false,
+            "keywords": []
+          },
+          "Delivery": {
+            "hit": true,
+            "keywords": [
+              "ដឹក"
+            ]
+          }
+        },
+        "emotions": {
+          "scores": {
+            "Anger": 0.3004,
+            "Anticipation": 0.0327,
+            "Disgust": 0.0184,
+            "Fear": 0.022,
+            "Joy": 0.051,
+            "Optimism": 0.72,
+            "Sadness": 0.0191,
+            "Surprise": 0.0049
+          },
+          "active": [
+            "Optimism"
+          ]
+        }
+      }
+    }
+  ]
+}

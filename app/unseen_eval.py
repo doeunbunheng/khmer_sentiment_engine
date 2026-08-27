@@ -226,7 +226,9 @@ def predict_rows(client, texts, workers=8, progress_cb=None, token=None):
 
     def _one(idx, text):
         try:
-            r = client.predict(text, token=token)
+            # Truncate if too long for API
+            api_text = text[:2000] if len(text) > 2000 else text
+            r = client.predict(api_text, token=token)
             results[idx] = {
                 "text": text,
                 "language": detect_language(text),

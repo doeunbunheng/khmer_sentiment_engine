@@ -84,3 +84,19 @@ class ApiClient:
 
     def feedback(self, limit=50, token=None):
         return self._request("GET", f"/feedback?limit={limit}", bearer=token)
+
+    def correct_prediction(self, analysis_id, original_label, corrected_label, text_preview=None, token=None):
+        body = {
+            "analysis_id": analysis_id,
+            "original_label": original_label,
+            "corrected_label": corrected_label,
+        }
+        if text_preview:
+            body["text_preview"] = text_preview[:200]
+        return self._request("POST", "/predict/correct", json=body, bearer=token)
+
+    def corrections(self, limit=50, token=None):
+        return self._request("GET", f"/corrections?limit={limit}", bearer=token)
+
+    def correction_stats(self, token=None):
+        return self._request("GET", "/corrections/stats", bearer=token)

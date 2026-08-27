@@ -1,0 +1,68 @@
+{
+  "model": "xlm-roberta-base",
+  "out_dir": "D:\\Update_Project_Internship\\models\\khmer-sentiment-3class-v3",
+  "train_rows": 25500,
+  "val_rows": 4500,
+  "epochs": 4,
+  "max_length": 256,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "val": {
+    "eval_accuracy": 0.8662,
+    "eval_macro_f1": 0.8662,
+    "eval_loss": 0.4726,
+    "eval_runtime": 8.9365,
+    "eval_samples_per_second": 503.55,
+    "eval_steps_per_second": 31.556,
+    "epoch": 4.0
+  },
+  "per_class": {
+    "negative": {
+      "precision": 0.8604,
+      "recall": 0.8587,
+      "f1": 0.8595,
+      "support": 1500
+    },
+    "neutral": {
+      "precision": 0.8859,
+      "recall": 0.8907,
+      "f1": 0.8883,
+      "support": 1500
+    },
+    "positive": {
+      "precision": 0.8522,
+      "recall": 0.8493,
+      "f1": 0.8508,
+      "support": 1500
+    }
+  },
+  "confusion_matrix": {
+    "rows": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "cols": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "values": [
+      [
+        1288,
+        86,
+        126
+      ],
+      [
+        69,
+        1336,
+        95
+      ],
+      [
+        140,
+        86,
+        1274
+      ]
+    ]
+  }
+}

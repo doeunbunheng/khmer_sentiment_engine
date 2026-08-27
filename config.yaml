@@ -20,7 +20,7 @@ preprocessing:
 
 model:
   hf_model: tykea/khmer-text-sentiment-analysis-roberta
-  local_model_path: models/khmer-sentiment-3class-v2
+  local_model_path: models/khmer-sentiment-3class-v4
   api_host: https://api-inference.huggingface.co
   neutral_threshold: 0.60
   uncertainty_threshold: 0.90

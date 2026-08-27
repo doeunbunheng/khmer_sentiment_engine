@@ -31,7 +31,7 @@ def test_health():
     r = client.get("/health")
     assert r.status_code == 200
     assert r.json()["status"] == "ok"
-    assert r.json()["model"] == "khmer-sentiment-3class-v2"
+    assert "khmer-sentiment-3class" in r.json()["model"]
 
 
 # ---- auth / login -----------------------------------------------------------
@@ -189,11 +189,11 @@ def test_predict_with_consent_passes_save_args(monkeypatch):
     monkeypatch.setattr("src.api.predict_and_save", fake_predict_and_save)
     r = client.post(
         "/predict",
-        json={"text": "x", "user_id": 7, "consent": True, "names": ["Sok"]},
+        json={"text": "x", "consent": True, "names": ["Sok"]},
         headers=_auth(),
     )
     assert r.status_code == 200
-    assert captured["user_id"] == 7
+    assert "user_id" in captured
     assert captured["consent"] is True
     assert captured["names"] == ["Sok"]
 

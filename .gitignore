@@ -13,5 +13,6 @@ results/
 models_saved/
 models/
 reports/trainer_out/
+reports/retrain_out/
 *.ipynb_checkpoints/
 .db.vscode/

@@ -4,11 +4,11 @@
 --  Security: passwords hashed in-DB with pgcrypto bcrypt
 -- ============================================================
 
--- STEP 0: EXTENSIONS
+-- 0, EXTENSIONS
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- ============================================================
--- STEP 1: CREATE TABLES
+-- 1, CREATE TABLES
 -- ============================================================
 
 -- Secure accounts (login/register) — plain passwords never stored
@@ -65,8 +65,23 @@ CREATE TABLE IF NOT EXISTS analysis_records (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- Human corrections to model predictions
+CREATE TABLE IF NOT EXISTS feedback_corrections (
+    id                SERIAL PRIMARY KEY,
+    analysis_id       INTEGER NOT NULL,
+    original_label    VARCHAR(20) NOT NULL,
+    corrected_label   VARCHAR(20) NOT NULL,
+    text_preview      TEXT,
+    corrected_by      INTEGER REFERENCES users(id),
+    created_at        TIMESTAMP DEFAULT NOW(),
+    CONSTRAINT fk_correction_analysis
+        FOREIGN KEY (analysis_id) REFERENCES analysis_records(id),
+    CONSTRAINT chk_corrected_label
+        CHECK (corrected_label IN ('positive', 'negative', 'neutral'))
+);
+
 -- ============================================================
--- STEP 2: TRIGGERS (PostgreSQL ~ your Oracle Step 4)
+-- 2, TRIGGERS 
 -- ============================================================
 
 -- Auto-set updated_at on any user row change
@@ -119,7 +134,7 @@ CREATE TRIGGER trg_feedback_consent
     FOR EACH ROW EXECUTE FUNCTION fn_require_consent();
 
 -- ============================================================
--- STEP 3: PROCEDURES / FUNCTIONS (like Oracle proc_register_customer)
+-- 3, PROCEDURES / FUNCTIONS 
 -- ============================================================
 
 -- Secure registration: hashes with bcrypt, rejects duplicate username/email/phone
@@ -179,7 +194,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- ============================================================
--- STEP 4: VIEWS (like Oracle Step 3)
+-- 4, VIEWS 
 -- ============================================================
 
 -- What an Admin sees: registered users + consent status
@@ -227,8 +242,20 @@ SELECT
 FROM user_feedback f
 GROUP BY sentiment;
 
+-- Correction accuracy stats for admin dashboard
+CREATE OR REPLACE VIEW v_correction_stats AS
+SELECT
+    COUNT(*) AS total_corrections,
+    COUNT(*) FILTER (WHERE original_label = corrected_label) AS model_was_correct,
+    COUNT(*) FILTER (WHERE original_label != corrected_label) AS model_was_wrong,
+    ROUND(
+        COUNT(*) FILTER (WHERE original_label = corrected_label)::NUMERIC
+        / NULLIF(COUNT(*), 0) * 100, 1
+    ) AS accuracy_pct
+FROM feedback_corrections;
+
 -- ============================================================
--- STEP 5: INDEXES
+-- 5, INDEXES
 -- ============================================================
 
 CREATE INDEX IF NOT EXISTS idx_analysis_created ON analysis_records (created_at DESC);
@@ -236,9 +263,11 @@ CREATE INDEX IF NOT EXISTS idx_feedback_user ON user_feedback (user_id, created_
 CREATE INDEX IF NOT EXISTS idx_feedback_created ON user_feedback (created_at);
 CREATE INDEX IF NOT EXISTS idx_users_username ON users (username);
 CREATE INDEX IF NOT EXISTS idx_profiles_email ON user_profiles (email);
+CREATE INDEX IF NOT EXISTS idx_corrections_analysis ON feedback_corrections (analysis_id);
+CREATE INDEX IF NOT EXISTS idx_corrections_created ON feedback_corrections (created_at DESC);
 
 -- ============================================================
--- STEP 6: ROLES + GRANTS (like Oracle Steps 6–7)
+-- 6, ROLES + GRANTS 
 -- ============================================================
 
 DO $$
@@ -253,21 +282,22 @@ END
 $$;
 
 -- Admin: full control
-GRANT SELECT, INSERT, UPDATE, DELETE ON users, user_profiles, user_feedback, analysis_records TO role_admin;
+GRANT SELECT, INSERT, UPDATE, DELETE ON users, user_profiles, user_feedback, analysis_records, feedback_corrections TO role_admin;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO role_admin;
-GRANT SELECT ON v_registered_users, v_feedback_report, v_feedback_stats TO role_admin;
+GRANT SELECT ON v_registered_users, v_feedback_report, v_feedback_stats, v_correction_stats TO role_admin;
 
 -- User: only own data
 GRANT SELECT ON users TO role_user;
 GRANT SELECT, INSERT, UPDATE ON user_profiles TO role_user;
 GRANT SELECT, INSERT ON user_feedback TO role_user;
+GRANT SELECT, INSERT ON feedback_corrections TO role_user;
 GRANT SELECT ON v_feedback_report TO role_user;
 
 -- ============================================================
--- STEP 7: SAMPLE DATA (optional test)
+-- 7, SAMPLE DATA (optional test)
 -- ============================================================
 
-SELECT register_user('demo_admin', 'password', 'Admin', 'Admin Demo', 'admin@demo.kh', '010-000-000');
+SELECT register_user('demo_admin', '132336BV132336', 'Admin', 'Admin Demo', 'admin@demo.kh', '010-000-000');
 SELECT register_user('demo_user',  'password', 'User',  'User Demo',  'user@demo.kh',  '012-000-000');
 
 COMMIT;

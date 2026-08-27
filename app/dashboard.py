@@ -27,6 +27,45 @@ st.set_page_config(
     layout="wide",
 )
 
+st.markdown("""
+<style>
+    /* Professional card styling */
+    [data-testid="stMetric"] {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    /* Cleaner form styling */
+    .stForm {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1rem;
+    }
+    /* Button hover effect */
+    .stButton > button {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    /* Better badge styling */
+    .stBadge {
+        border-radius: 6px;
+    }
+    /* Section divider spacing */
+    .section-header {
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    /* Correction button styling */
+    .correction-btn {
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 if "auth" not in st.session_state:
     st.session_state.auth = None
 if "dashboard_base_url" not in st.session_state:
@@ -47,7 +86,9 @@ with st.sidebar:
     try:
         health = client.health()
         st.badge("API online", icon=":material/check_circle:", color="green")
-        st.caption(f"model: {health.get('model', '?')}  ·  db: {health.get('db')}")
+        model_name = health.get("model", "?")
+        st.caption(f"db: {health.get('db')}")
+        st.info(f"**Model:** `{model_name}`")
     except ApiError as exc:
         st.badge("API offline", icon=":material/error:", color="red")
         st.caption(str(exc))
@@ -150,6 +191,13 @@ if auth["role"] == "Admin":
             "app_pages/feedback.py",
             title="Feedback",
             icon=":material/table_chart:",
+        )
+    )
+    pages.append(
+        st.Page(
+            "app_pages/corrections.py",
+            title="Corrections",
+            icon=":material/fact_check:",
         )
     )
 

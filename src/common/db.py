@@ -161,3 +161,53 @@ def fetch_analysis(user_id=None, limit=100):
         with conn.cursor() as cur:
             cur.execute(query, params)
             return cur.fetchall()
+
+
+def save_correction(analysis_id, original_label, corrected_label, text_preview, corrected_by):
+    """Save a human correction to a model prediction."""
+    with connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO feedback_corrections
+                    (analysis_id, original_label, corrected_label, text_preview, corrected_by)
+                VALUES (%s, %s, %s, %s, %s)
+                RETURNING id
+                """,
+                (analysis_id, original_label, corrected_label, text_preview, corrected_by),
+            )
+            return cur.fetchone()[0]
+
+
+def fetch_corrections(limit=100):
+    """Fetch correction records for admin view."""
+    with connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT fc.id, fc.analysis_id, fc.original_label, fc.corrected_label,
+                       fc.text_preview, u.username, fc.created_at
+                FROM feedback_corrections fc
+                LEFT JOIN users u ON u.id = fc.corrected_by
+                ORDER BY fc.created_at DESC
+                LIMIT %s
+                """,
+                (limit,),
+            )
+            return cur.fetchall()
+
+
+def get_correction_stats():
+    """Get correction accuracy stats from the view."""
+    with connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM v_correction_stats")
+            row = cur.fetchone()
+            if not row:
+                return {"total_corrections": 0, "model_was_correct": 0, "model_was_wrong": 0, "accuracy_pct": 0}
+            return {
+                "total_corrections": row[0],
+                "model_was_correct": row[1],
+                "model_was_wrong": row[2],
+                "accuracy_pct": float(row[3]) if row[3] else 0,
+            }

@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run API",
+      "type": "shell",
+      "command": "./.venv/Scripts/python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run dashboard",
+      "type": "shell",
+      "command": "./.venv/Scripts/python.exe -m streamlit run app/dashboard.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run API + dashboard",
+      "dependsOn": [
+        "Run API",
+        "Run dashboard"
+      ],
+      "dependsOrder": "parallel"
+    }
+  ]
+}

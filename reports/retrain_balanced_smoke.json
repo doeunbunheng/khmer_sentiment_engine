@@ -1,0 +1,68 @@
+{
+  "model": "xlm-roberta-base",
+  "out_dir": "C:\\Users\\Bunheng\\AppData\\Local\\Temp\\smoke_retrain_6y3s_aq6",
+  "train_rows": 425,
+  "val_rows": 75,
+  "epochs": 1,
+  "max_length": 256,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "val": {
+    "eval_accuracy": 0.3067,
+    "eval_macro_f1": 0.1565,
+    "eval_loss": 1.1123,
+    "eval_runtime": 0.3573,
+    "eval_samples_per_second": 209.936,
+    "eval_steps_per_second": 13.996,
+    "epoch": 1.0
+  },
+  "per_class": {
+    "negative": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 26
+    },
+    "neutral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 26
+    },
+    "positive": {
+      "precision": 0.3067,
+      "recall": 1.0,
+      "f1": 0.4694,
+      "support": 23
+    }
+  },
+  "confusion_matrix": {
+    "rows": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "cols": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "values": [
+      [
+        0,
+        0,
+        26
+      ],
+      [
+        0,
+        0,
+        26
+      ],
+      [
+        0,
+        0,
+        23
+      ]
+    ]
+  }
+}

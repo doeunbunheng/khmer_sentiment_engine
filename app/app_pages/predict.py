@@ -36,16 +36,22 @@ SENTIMENT_KHMER = {
     "negative": "អវិជ្ជមាន",
     "neutral": "អព្យាក្រឹត",
 }
+SENTIMENT_ICONS = {
+    "positive": "👍",
+    "negative": "👎",
+    "neutral": "😐",
+}
 
 
-def render_result(res):
+def render_result(res, auth, client):
     sentiment = res["sentiment"]
     confidence = res["confidence"]
 
+    # ---- Main metrics row ----
     with st.container(horizontal=True):
         st.metric(
             "Sentiment",
-            f"{sentiment} · {SENTIMENT_KHMER.get(sentiment, '')}",
+            f"{SENTIMENT_ICONS.get(sentiment, '')} {sentiment.title()} · {SENTIMENT_KHMER.get(sentiment, '')}",
             border=True,
         )
         st.metric(
@@ -54,13 +60,14 @@ def render_result(res):
             delta=None,
             border=True,
         )
-        st.metric("Language", res["language"], border=True)
+        st.metric("Language", res["language"].title(), border=True)
 
+    # ---- Confidence status ----
     if res.get("uncertain"):
         st.warning(
             f"The model is **not sure** about this comment "
-            f"(confidence {confidence:.0%} < 90%). Don't treat this as a guess — "
-            "ask the user or mark it as needs review.",
+            f"(confidence {confidence:.0%} < 90%). "
+            "This may need a human review — please verify the prediction below.",
             icon=":material/warning:",
         )
     else:
@@ -69,63 +76,142 @@ def render_result(res):
             icon=":material/verified:",
         )
 
+    # ---- Aspects and Emotions side by side ----
     col1, col2 = st.columns(2)
     with col1:
         with st.container(border=True):
-            st.markdown("**Business aspects**")
+            st.markdown("**📦 Business aspects**")
             aspects = res.get("aspects", {}).get("business_aspects", {})
             hits = {name: a for name, a in aspects.items() if a.get("hit")}
             if not hits:
-                st.caption("No business aspect matched.")
+                st.caption("No business aspect detected.")
             else:
                 for name, a in hits.items():
                     st.badge(name, icon=":material/check_circle:", color="blue")
-                    st.caption(" · ".join(a.get("keywords", [])) or "no keywords")
+                    keywords = a.get("keywords", [])
+                    if keywords:
+                        st.caption(f"Keywords: {', '.join(keywords)}")
     with col2:
         with st.container(border=True):
-            st.markdown("**Emotions**")
+            st.markdown("**💭 Emotions**")
             emotions = res.get("aspects", {}).get("emotions", {})
             active = emotions.get("active", [])
             scores = emotions.get("scores", {})
             if not active:
-                st.caption("No emotion above 0.5 threshold.")
+                st.caption("No strong emotions detected.")
             else:
                 for e in active:
                     score = scores.get(e, 0.0)
-                    st.badge(f"{e} {score:.0%}", icon=":material/sentiment_satisfied:")
+                    st.badge(
+                        f"{e} {score:.0%}",
+                        icon=":material/sentiment_satisfied:",
+                    )
 
+    # ---- Save status ----
     if res.get("saved_id"):
-        st.success(
-            f"Saved to the database (anonymized, feedback id {res['saved_id']}).",
-            icon=":material/save:",
-        )
+        st.toast(f"Feedback saved to database (id: {res['saved_id']})", icon=":material/save:")
     elif res.get("saved_error"):
         st.caption("Could not save this feedback (consent or storage issue).")
 
+    # ---- Correction buttons ----
+    analysis_id = res.get("analysis_id")
+    if analysis_id:
+        st.divider()
+        st.markdown("##### 📝 Was this prediction correct?")
 
-st.title("Analyze a comment")
+        cols = st.columns(4)
+        with cols[0]:
+            if st.button(
+                "👍 Positive",
+                key="corr_pos",
+                use_container_width=True,
+                type="secondary",
+            ):
+                _submit_correction(
+                    client, auth, analysis_id, sentiment, "positive", res.get("text", "")
+                )
+        with cols[1]:
+            if st.button(
+                "👎 Negative",
+                key="corr_neg",
+                use_container_width=True,
+                type="secondary",
+            ):
+                _submit_correction(
+                    client, auth, analysis_id, sentiment, "negative", res.get("text", "")
+                )
+        with cols[2]:
+            if st.button(
+                "😐 Neutral",
+                key="corr_neu",
+                use_container_width=True,
+                type="secondary",
+            ):
+                _submit_correction(
+                    client, auth, analysis_id, sentiment, "neutral", res.get("text", "")
+                )
+        with cols[3]:
+            if st.button(
+                "⏭️ Skip",
+                key="corr_skip",
+                use_container_width=True,
+                type="secondary",
+            ):
+                st.toast("Skipped — no correction submitted", icon=":material/more_horiz:")
+
+
+def _submit_correction(client, auth, analysis_id, original_label, corrected_label, text_preview):
+    """Send correction to the API and show confirmation."""
+    try:
+        client.correct_prediction(
+            analysis_id=analysis_id,
+            original_label=original_label,
+            corrected_label=corrected_label,
+            text_preview=text_preview,
+            token=auth["token"],
+        )
+        st.success(
+            f"✅ Thank you! Changed from '{original_label}' to '{corrected_label}'",
+        )
+    except ApiError as exc:
+        st.error(f"❌ Could not save correction: {exc}")
+    except Exception as exc:
+        st.error(f"❌ Unexpected error: {exc}")
+
+
+# ---- Page layout ----
+
+st.title("💬 Analyze a comment")
 st.caption(
-    "Type or paste a comment in Khmer, English, or mixed — the v2 model "
-    "handles all three natively."
+    "Paste any comment in Khmer, English, or mixed — the model will tell you "
+    "what customers feel and why."
 )
+st.divider()
 
 auth = current_auth()
 client = get_client(st.session_state.dashboard_base_url)
 
-example = st.selectbox(
-    "Try an example",
-    options=list(EXAMPLES),
-    key="example_option",
-    help=(
-        "Loads an example into the box. Your own pasted text is only ever "
-        "replaced when you click 'Load example'."
-    ),
-)
-if EXAMPLES[example]:
-    if st.button("Load example", key="load_example_btn", icon=":material/play_arrow:"):
-        st.session_state["comment_text"] = EXAMPLES[example]
-        st.rerun()
+# ---- Example selector ----
+col_example, col_btn = st.columns([3, 1])
+with col_example:
+    example = st.selectbox(
+        "Try an example",
+        options=list(EXAMPLES),
+        key="example_option",
+        help="Load a sample comment to see how the analysis works.",
+    )
+with col_btn:
+    if EXAMPLES[example]:
+        if st.button(
+            "Load example",
+            key="load_example_btn",
+            icon=":material/play_arrow:",
+            use_container_width=True,
+        ):
+            st.session_state["comment_text"] = EXAMPLES[example]
+            st.rerun()
 
+# ---- Comment input form ----
 with st.form("predict_form"):
     text = st.text_area(
         "Comment",
@@ -133,29 +219,40 @@ with st.form("predict_form"):
         max_chars=4000,
         key="comment_text",
         placeholder=(
-            "Type or paste a comment here (Khmer, English, or mixed) — up to "
-            "4000 characters..."
+            "Type or paste a comment here — Khmer, English, or mixed — "
+            "up to 4000 characters..."
         ),
     )
     col_consent, col_submit = st.columns([3, 1])
     with col_consent:
         consent = st.checkbox(
-            "Save this feedback to the database (anonymized)", value=True
+            "Save this feedback to the database (anonymized)",
+            value=True,
         )
     with col_submit:
         submitted = st.form_submit_button(
-            "Analyze", type="primary", icon=":material/analytics:"
+            "Analyze",
+            type="primary",
+            icon=":material/analytics:",
+            use_container_width=True,
         )
 
+# ---- Run prediction ----
 if submitted:
     if not text.strip():
-        st.error("Enter a comment first.")
+        st.error("Please enter a comment first.")
     else:
-        try:
-            res = client.predict(text, consent=consent, token=auth["token"])
-        except ApiError as exc:
-            handle_api_error(exc, client, auth)
-        else:
-            st.session_state["last_prediction"] = res
-            st.space("small")
-            render_result(res)
+        with st.spinner("🔍 Analyzing sentiment..."):
+            try:
+                res = client.predict(text, consent=consent, token=auth["token"])
+            except ApiError as exc:
+                handle_api_error(exc, client, auth)
+            else:
+                st.session_state["last_prediction"] = res
+                st.space("small")
+                render_result(res, auth, client)
+
+# ---- Re-render result if exists (needed for correction button callbacks) ----
+elif "last_prediction" in st.session_state:
+    st.space("small")
+    render_result(st.session_state["last_prediction"], auth, client)

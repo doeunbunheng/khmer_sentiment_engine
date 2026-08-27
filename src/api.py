@@ -35,6 +35,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from src.common import db as common_db
+from src.common.config import MODEL_DIR
 from src.common.security import (
     create_token,
     login_blocked,
@@ -54,6 +55,16 @@ app = FastAPI(
     version="1.1.0",
 )
 app.state.limiter = limiter
+
+
+@app.on_event("startup")
+def _warm_up_model():
+    """Pre-load the model on startup so the first prediction is fast."""
+    try:
+        from src.models.local_model import _load_production
+        _load_production()
+    except Exception:
+        pass
 
 
 @app.exception_handler(RateLimitExceeded)
@@ -191,6 +202,7 @@ class PredictResponse(BaseModel):
     )
     translated_text: Optional[str] = None
     aspects: dict
+    analysis_id: Optional[int] = None
     saved_id: Optional[int] = None
     saved_error: Optional[bool] = None
 
@@ -200,10 +212,76 @@ class PredictResponse(BaseModel):
 def predict(request: Request, req: PredictRequest, user: dict = Depends(_bearer_token)):
     return predict_and_save(
         text=req.text,
-        user_id=req.user_id,
+        user_id=user["user_id"],
         consent=req.consent,
         names=req.names,
     )
+
+
+# ---- correction (any logged-in user) -----------------------------------------
+
+class CorrectionRequest(BaseModel):
+    analysis_id: int
+    original_label: str = Field(..., pattern=r"^(positive|negative|neutral)$")
+    corrected_label: str = Field(..., pattern=r"^(positive|negative|neutral)$")
+    text_preview: Optional[str] = Field(default=None, max_length=200)
+
+
+class CorrectionResponse(BaseModel):
+    success: bool
+    correction_id: int
+
+
+@app.post("/predict/correct", response_model=CorrectionResponse, status_code=201)
+@limiter.limit(PREDICT_LIMIT)
+def correct_prediction(request: Request, req: CorrectionRequest, user: dict = Depends(_bearer_token)):
+    correction_id = common_db.save_correction(
+        analysis_id=req.analysis_id,
+        original_label=req.original_label,
+        corrected_label=req.corrected_label,
+        text_preview=req.text_preview,
+        corrected_by=user["user_id"],
+    )
+    return CorrectionResponse(success=True, correction_id=correction_id)
+
+
+# ---- corrections list (admin only) ------------------------------------------
+
+class CorrectionRow(BaseModel):
+    id: int
+    analysis_id: int
+    original_label: str
+    corrected_label: str
+    text_preview: Optional[str]
+    corrected_by: Optional[str]
+    created_at: str
+
+
+@app.get("/corrections", response_model=List[CorrectionRow])
+@limiter.limit(FEEDBACK_LIMIT)
+def list_corrections(
+    request: Request,
+    limit: int = Query(default=50, ge=1, le=500),
+    admin: dict = Depends(_require_admin),
+):
+    rows = common_db.fetch_corrections(limit=limit)
+    return [
+        CorrectionRow(
+            id=r[0],
+            analysis_id=r[1],
+            original_label=r[2],
+            corrected_label=r[3],
+            text_preview=r[4],
+            corrected_by=r[5],
+            created_at=str(r[6]),
+        )
+        for r in rows
+    ]
+
+
+@app.get("/corrections/stats")
+def correction_stats(request: Request, admin: dict = Depends(_require_admin)):
+    return common_db.get_correction_stats()
 
 
 # ---- feedback (admin only) --------------------------------------------------
@@ -249,4 +327,4 @@ def health():
         common_db.connect().close()
     except Exception:
         db_ok = False
-    return {"status": "ok", "model": "khmer-sentiment-3class-v2", "db": db_ok}
+    return {"status": "ok", "model": MODEL_DIR.name, "db": db_ok}
