@@ -42,7 +42,7 @@ from src.common.security import (
     register_login_attempt,
     verify_token,
 )
-from src.predict import predict_and_save
+from src.predict import ModelUnavailable, predict_and_save
 
 LOGIN_LIMIT = os.getenv("API_LOGIN_LIMIT", "5/minute")
 PREDICT_LIMIT = os.getenv("API_PREDICT_LIMIT", "120/minute")
@@ -60,11 +60,18 @@ app.state.limiter = limiter
 @app.on_event("startup")
 def _warm_up_model():
     """Pre-load the model on startup so the first prediction is fast."""
+    if os.getenv("MODEL_URL"):
+        return
     try:
         from src.models.local_model import _load_production
         _load_production()
     except Exception:
         pass
+
+
+@app.exception_handler(ModelUnavailable)
+def _model_unavailable(request: Request, exc: ModelUnavailable):
+    return JSONResponse(status_code=503, content={"detail": "Model service unavailable"})
 
 
 @app.exception_handler(RateLimitExceeded)

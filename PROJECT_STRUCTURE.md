@@ -20,8 +20,11 @@ D:\Update_Project_Internship
 ├── pytest.ini                 # test config
 ├── .env                       # secrets (gitignored): DB, API_SECRET, YOUTUBE_API_KEY, ...
 ├── .env.example               # documented template of all env keys
-├── Dockerfile                 # container for the FastAPI server
-├── docker-compose.yml         # API + PostgreSQL compose
+├── api/Dockerfile             # FastAPI, authentication and database access
+├── model/Dockerfile           # internal sentiment and aspect inference
+├── app/Dockerfile             # Streamlit dashboard
+├── .dockerignore              # shared build context exclusions
+├── docker-compose.yml         # web, API, model and PostgreSQL
 │
 ├── src/                       # core engine (importable package)
 │   ├── api.py                 # FastAPI server: /auth, /predict, /predict/correct, /corrections, /feedback

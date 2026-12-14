@@ -1,0 +1,6 @@
+streamlit==1.61.1
+pandas==3.0.5
+scikit-learn==1.9.0
+khmer-nltk==1.6
+python-dotenv==1.2.2
+requests==2.34.2

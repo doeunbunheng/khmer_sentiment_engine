@@ -1,0 +1,22 @@
+# Shared root context for the three service Dockerfiles.
+**
+!api/requirements.txt
+!model/requirements.txt
+!model/server.py
+!app/
+!app/**/*.py
+!app/requirements.txt
+!.streamlit/config.toml
+!config.yaml
+!src/
+!src/**
+
+# Keep local files out even when they appear inside src/.
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.env
+**/.env.*
+**/*.log
+**/*.key
+**/*.pem

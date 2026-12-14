@@ -17,13 +17,38 @@ services:
       timeout: 5s
       retries: 10
 
+  model:
+    image: update_project_internship-model:latest
+    build:
+      context: .
+      dockerfile: model/Dockerfile
+    container_name: khmer_sentiment_model
+    expose:
+      - "8001"
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 10s
+      start_period: 120s
+      retries: 6
+    restart: unless-stopped
+
   api:
-    build: .
+    image: update_project_internship-api:latest
+    build:
+      context: .
+      dockerfile: api/Dockerfile
     container_name: khmer_sentiment_api
     depends_on:
       db:
         condition: service_healthy
+      model:
+        condition: service_healthy
     environment:
+      MODEL_URL: http://model:8001
       DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: ${DB_NAME:-khmer_sentiment}
@@ -36,8 +61,29 @@ services:
       API_PREDICT_LIMIT: ${API_PREDICT_LIMIT:-120/minute}
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      retries: 6
+    restart: unless-stopped
+
+  web:
+    image: update_project_internship-web:latest
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: khmer_sentiment_web
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: http://api:8000
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+    ports:
+      - "8501:8501"
     volumes:
-      - ./models:/app/models
+      - ./data:/app/data
+      - ./reports:/app/reports
     restart: unless-stopped
 
 volumes:

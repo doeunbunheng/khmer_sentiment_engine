@@ -9,9 +9,10 @@ explicitly per request to avoid leaking one session's token to another user
 via Streamlit's `st.cache_resource`.
 """
 
+import os
 import requests
 
-DEFAULT_BASE_URL = "http://127.0.0.1:8000"
+DEFAULT_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000")
 TIMEOUT_SECONDS = 120
 
 

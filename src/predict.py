@@ -11,13 +11,39 @@ unreliable) or when the text is empty. The UI should treat `uncertain` as
 "ask the user / show a neutral state" instead of presenting a guess.
 """
 
+import os
+
 from src.common.config import UNCERTAINTY_THRESHOLD
-from src.models.local_model import predict as local_predict
-from src.models.aspects import predict as predict_aspects
 from src.preprocessing.language_detect import detect_language
-from src.common import db as common_db
 
 LABELS = ("negative", "neutral", "positive")
+
+
+def local_predict(text):
+    from src.models.local_model import predict
+    return predict(text)
+
+
+def predict_aspects(text):
+    from src.models.aspects import predict
+    return predict(text)
+
+
+class ModelUnavailable(Exception):
+    pass
+
+
+def _infer(text):
+    url = os.getenv("MODEL_URL")
+    if not url:
+        return predict_sentiment(text)
+    import requests
+    try:
+        response = requests.post(f"{url}/predict", json={"text": text}, timeout=(3, 90))
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as exc:
+        raise ModelUnavailable from exc
 
 
 def predict_sentiment(text):
@@ -59,9 +85,10 @@ def predict_and_save(text, user_id=None, consent=False, names=None):
     Returns the prediction dict, and if saved adds `saved_id` with the
     inserted row id.
     """
-    result = predict_sentiment(text)
+    result = _infer(text)
     if user_id is None:
         return result
+    from src.common import db as common_db
     # Audit log: record every authenticated prediction (anonymized, no PII,
     # no consent needed). A DB failure never breaks the prediction.
     analysis_id = None

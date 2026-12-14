@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from app.api_client import ApiError
+from app.api_client import ApiError, DEFAULT_BASE_URL
 from app.dashboard_utils import get_client
 
 st.set_page_config(
@@ -69,7 +69,7 @@ st.markdown("""
 if "auth" not in st.session_state:
     st.session_state.auth = None
 if "dashboard_base_url" not in st.session_state:
-    st.session_state.dashboard_base_url = "http://127.0.0.1:8000"
+    st.session_state.dashboard_base_url = DEFAULT_BASE_URL
 
 auth = st.session_state.auth
 client = get_client(st.session_state.dashboard_base_url)

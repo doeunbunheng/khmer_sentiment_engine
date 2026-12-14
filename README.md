@@ -10,8 +10,61 @@ live prediction with the **uncertain** OOD state, a **Test data** page
 API), an **Ask the AI agent** chat that explains each result (domain-aware
 offline explainer + local PC AI + optional one-click cloud providers),
 Admin feedback view, correction buttons, and a new
-`POST /auth/register` endpoint. 245/245 tests pass.
+`POST /auth/register` endpoint. 255/255 tests pass.
 
+## Docker quick start
+
+Run these commands from the repository root in PowerShell with Docker Desktop running. Keep your existing `.env`. For a new installation, copy the example and set `API_SECRET` to a long random value before starting Compose.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+The trained weights are outside Git. Check that both directories contain the model and tokenizer files before starting. The defaults in `config.yaml` are `models/khmer-sentiment-3class-v4/` and `models/khmer-aspects-multilabel/`. Stop local processes using ports 8501, 8000 or 5432.
+
+```powershell
+docker compose up -d --build --wait
+docker compose ps
+Invoke-RestMethod http://localhost:8000/health
+```
+
+Open the [dashboard](http://localhost:8501), register or sign in, and try a comment. The [API health check](http://localhost:8000/health) should return `status` equal to `ok` and `db` equal to `true`.
+
+| Service | Docker Desktop container | Image | Access |
+|---|---|---|---|
+| web | `khmer_sentiment_web` | `update_project_internship-web:latest` | [Streamlit](http://localhost:8501) |
+| api | `khmer_sentiment_api` | `update_project_internship-api:latest` | [Swagger UI](http://localhost:8000/docs) |
+| model | `khmer_sentiment_model` | `update_project_internship-model:latest` | `http://model:8001` inside Compose only |
+| db | `khmer_sentiment_db` | `postgres:16-alpine` | `localhost:5432` |
+
+### How the services connect
+
+```text
+Browser → Streamlit (web) → FastAPI (api) ┬→ CPU inference (model)
+                                          └→ PostgreSQL (db)
+```
+
+Streamlit calls `http://api:8000`. FastAPI handles authentication and feedback, and sends only the comment text to the model. The model loads sentiment and emotion weights offline from a read-only mount. Compose waits for the model and database to become healthy before starting FastAPI, then starts Streamlit.
+
+The `app/`, `api/` and `model/` directories each have a Dockerfile and requirements file. All three builds use the repository root and its shared `.dockerignore` to access shared modules in `src/`. Streamlit reads and writes `data/` and `reports/` on the host. Set `YOUTUBE_API_KEY` in `.env` to enable YouTube collection.
+
+### Manage the stack
+
+```powershell
+# Inspect startup or prediction errors
+docker compose logs --tail 100 web api model db
+
+# Rebuild a single service after an API-only change
+docker compose up -d --build --no-deps api
+
+# Reload replacement weights at the same paths
+docker compose restart model
+
+# Stop and remove containers while keeping the database volume
+docker compose down
+```
+
+After changes to shared code or `config.yaml`, rerun the full startup command. PostgreSQL initializes `src/db/schema.sql` only on a fresh `pgdata` volume. Existing local PostgreSQL records require a separate backup and restore. Avoid `docker compose down -v` if you need to keep the database.
 
 ## Executive summary — what was done (read this first)
 
@@ -44,7 +97,7 @@ on GitHub (https://github.com/doeunbunheng/khmer_sentiment_engine):
 - Accuracy on unseen data (989 held-out news/politics rows): **0.8918**
   (v2: 0.8241 → v3/v4: 0.8918 — **+6.77% improvement**)
 - Live web API gives **exactly the same results** as offline
-- **245/245 automated tests pass** — quality gate for every change
+- **255/255 automated tests pass** — quality gate for every change
 - Security: tokens, rate limits, login lockout, admin-only access, no personal
   data in logs, consent-gated feedback storage
 
@@ -120,7 +173,7 @@ on GitHub (https://github.com/doeunbunheng/khmer_sentiment_engine):
 - [x] Lazy-loaded, failure-safe (never breaks sentiment prediction)
 
 ### Testing
-- [x] 245/245 automated tests passing
+- [x] 255/255 automated tests passing
 - [x] API tests: health, login, register, predict, feedback, corrections
 - [x] Dashboard tests: unseen eval, prediction summary, report building
 - [x] AI agent tests: per-row questions, follow-ups, domain detection
@@ -128,7 +181,7 @@ on GitHub (https://github.com/doeunbunheng/khmer_sentiment_engine):
 - [x] Script tests: train, evaluate, calibrate, balance
 
 ### Deployment
-- [x] Docker Compose: API + PostgreSQL
+- [x] Docker Compose with Streamlit, FastAPI, model inference and PostgreSQL
 - [x] Environment variables: .env / .env.example (API_SECRET, DB creds, AI keys)
 - [x] Swagger UI with Authorize button
 - [x] Run commands documented in README
@@ -195,7 +248,7 @@ on GitHub (https://github.com/doeunbunheng/khmer_sentiment_engine):
 - Accuracy on unseen data (989 held-out news/politics rows): **0.8918**
   (v2: 0.8241 → v3/v4: 0.8918 — **+6.77% improvement**)
 - Live web API gives **exactly the same results** as offline
-- **245/245 automated tests pass** — quality gate for every change
+- **255/255 automated tests pass** — quality gate for every change
 - Security: tokens, rate limits, login lockout, admin-only access, no personal
   data in logs, consent-gated feedback storage
 
@@ -232,23 +285,11 @@ questions about the results in plain language — in Khmer or English.
 | Baseline before the fine-tuned model | 0.6821 |
 | Calibration | ECE 0.086 (val); uncertainty threshold 0.90 confirmed |
 | Live API = offline parity | 989/989 rows identical (0 errors) |
-| Tests | **245/245 passing** |
-
-### Architecture (3 layers)
-
-```
-Streamlit dashboard  →  FastAPI server  →  PostgreSQL
-(app/)                 (src/api.py)       (feedback loop, users)
-                            │
-                    Sentiment model (xlm-r 3-class v4)
-                    Aspects (rules) + Emotions (songhieng)
-                    AI agent (offline explainer / local Ollama /
-                              cloud Gemini/GPT — one click)
-```
+| Tests | **255/255 passing** |
 
 ### What the user can do today (demo)
 
-1. **Login / Register** — secure accounts (`demo_admin` / `132336BV132336`)
+1. **Login / Register** — create an account or sign in with an existing one.
 2. **Analyze a comment** — paste any Khmer/English comment → sentiment,
    confidence, aspects, emotions; "not sure" state when ambiguous
 3. **Test data** — paste text, upload a CSV, or run the built-in 989-row
@@ -312,7 +353,7 @@ established practice:
 
 ---
 
-## Quick start
+## Local Python quick start
 
 ```bash
 # 1. Environment
@@ -352,7 +393,7 @@ before you waste a 10–50 min GPU run.
 | 5b | v2 mixed-domain retrain | +7,905 kh-polarity train rows → in-domain **0.8333**, unseen **0.8241** acc; v2 in production |
 | 5c | Local API deployment | FastAPI (`src/api.py`) serving the pipeline; 989 unseen rows via API = **0.8241** (exact parity); **105/105 tests** |
 | 5d | API security hardening | HMAC tokens + rate limits + lockout + Admin-only feedback + CORS + no-PII logs; 989-row parity **0.8241** kept; **115/115 tests** |
-| 5e | Docker + polish + OOD guard | `docker compose up` (api+db) verified end-to-end; aspect dictionaries grown from real corpus (+30 keywords); `uncertain` flag (conf < 0.90) in every prediction; calibration re-checked on v2 (ECE 0.086/0.113); **144/144 tests** |
+| 5e | Docker + polish + OOD guard | `docker compose up api db` (original two-service setup) verified end-to-end; aspect dictionaries grown from real corpus (+30 keywords); `uncertain` flag (conf < 0.90) in every prediction; calibration re-checked on v2 (ECE 0.086/0.113); **144/144 tests** |
 | 6 | Streamlit dashboard + AI agent | Full UI: login, live analysis, testing, AI chat, admin views; **178/178 tests** |
 | 6b | AI agent: any-dataset + providers | Domain-aware explainer, local/cloud LLM tiers; **233/233 tests** |
 | 7 | **v3/v4 model upgrade** | Balanced multi-domain retrain → unseen acc **0.8241 → 0.8918** (+6.77%); v4 in production; **245/245 tests** |
@@ -679,7 +720,7 @@ a hard benchmark for every future fine-tune; (c) document the limitation in
 the UI (show low-confidence "uncertain" state more aggressively on
 out-of-domain text).
 
-### v2 — mixed-domain retrain (done, in production)
+### v2 — mixed-domain retrain (historical results)
 
 **Diagnosis (why the old model failed on unseen data):** the old model was
 **confidently wrong** out of domain — 72% of kh-polarity rows got confidence
@@ -717,7 +758,11 @@ v2 kept at `models/khmer-sentiment-3class-v2` for comparison.
 Reports: `reports/phase2_val_v2.json`, `phase4_test_v2.json`,
 `external_test_ext_old.json` / `external_test_ext_v2.json`.
 
-### Local API deployment (done)
+### Local API deployment
+
+For containers, follow the [Docker quick start](#docker-quick-start).
+
+#### Run the API directly with Uvicorn
 
 `src/api.py` — FastAPI server serving the exact production pipeline
 (`predict_and_save()`), models lazy-load on first request:
@@ -731,7 +776,7 @@ Reports: `reports/phase2_val_v2.json`, `phase4_test_v2.json`,
 
 ```bash
 .venv\Scripts\uvicorn src.api:app --host 127.0.0.1 --port 8000
-curl -X POST http://127.0.0.1:8000/auth/login -H "Content-Type: application/json" -d "{\"username\": \"demo_admin\", \"password\": \"132336BV132336\"}"
+curl -X POST http://127.0.0.1:8000/auth/login -H "Content-Type: application/json" -d "{\"username\": \"demo_admin\", \"password\": \"<your-password>\"}"
 # → {"token": "...", "user_id": 1, "role": "Admin", ...}
 curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -H "Authorization: Bearer <token>" -d "{\"text\": \"ផលិតផលល្អណាស់\"}"
 ```
@@ -749,8 +794,8 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -
 | No PII | server logs no request bodies or tokens |
 | HTTPS | non-localhost: `uvicorn --ssl-keyfile key.pem --ssl-certfile cert.pem` or reverse proxy |
 
-Demo admin credentials (seeded in `src/db/schema.sql`): `demo_admin` / `132336BV132336`,
-`demo_user` / `user@132123` — change them in production.
+Use a test account for predictions. The feedback endpoint requires an administrator account.
+
 
 **Unseen-data API test** — `scripts/api_test_unseen.py` sends all 989 held-out
 rows through the running API (logs in first, 8 workers, ~2–3 min) →
@@ -794,12 +839,12 @@ e.g. mixed text → positive 0.833, Service aspect hit, anger emotion active).
 
 ### Step-by-step API test guide
 
-Prereqs: uvicorn running (`.venv\Scripts\uvicorn src.api:app --reload --host 127.0.0.1 --port 8001`),
-PostgreSQL seeded (`src/db/schema.sql` — `demo_admin` / `password_admin`, `demo_user` / `password_user`).
+Start the [Docker stack](#docker-quick-start) or run the API locally on port 8000 with PostgreSQL.
+Open [Swagger UI](http://localhost:8000/docs) and use an existing account or register one first.
 
 1. **Health (no auth):** `GET /health` → `{"status":"ok","model":"khmer-sentiment-3class-v4","db":true}`
-2. **Login:** `POST /auth/login` with `{"username":"demo_admin","password":"132336BV132336"}`
-   → `{"token":"...","role":"Admin","expires_in_seconds":86400}` (token valid 24 h)
+2. **Login:** POST /auth/login with your username and password.
+   Copy the token returned in the response.
 3. **Authorize (once per Swagger session):** click **Authorize** → paste the token
    (no `Bearer`, no quotes) → Authorize → Close
 4. **Predict:** `POST /predict` with `{"text":"សេវាកម្មនៅទីនេះ slow ខ្លាំងណាស់ ...","consent":false}`
@@ -919,8 +964,10 @@ Update_Project_Internship/
 |-- .streamlit/                      # dashboard theme
 |-- config.yaml                      # model paths, uncertainty_threshold 0.90
 |-- requirements.txt
-|-- Dockerfile
-|-- docker-compose.yml               # api + db
+|-- api/Dockerfile
+|-- model/Dockerfile
+|-- app/Dockerfile
+|-- docker-compose.yml               # web + api + model + db
 |-- pytest.ini
 |-- .env  /  .env.example            # API_SECRET, DB creds, AI-provider keys (never commit .env)
 `-- README.md

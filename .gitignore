@@ -11,7 +11,7 @@ data/labeled/*.csv
 data/splits/*.csv
 results/
 models_saved/
-models/
+/models/
 reports/trainer_out/
 reports/retrain_out/
 *.ipynb_checkpoints/
